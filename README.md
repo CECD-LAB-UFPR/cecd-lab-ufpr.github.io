@@ -16,6 +16,12 @@ Cada simulador acompanha um conceito da série de Reels "Estatística em 30s" e 
 
 Para incluir um simulador, copie a pasta de um existente, troque o `index.html` e o `sim.js`, e adicione o link em `simuladores/index.html` e na seção Simuladores do `index.html` principal.
 
+## Trabalhos realizados
+
+A seção Trabalhos do `index.html` tem um cartão por repositório de [cecdlab-ufpr](https://github.com/cecdlab-ufpr) que já tem resultado. Painel: link para o site e para o código. Documento: o arquivo (PDF ou HTML) fica em `trabalhos/` e o link com `data-previa` abre a prévia na própria página.
+
+Para incluir um trabalho, copie um cartão do mesmo tipo e troque os textos e os endereços. Os documentos são cópias: se o grupo mudar o original, atualize o arquivo em `trabalhos/`.
+
 Identidade visual: Luana Lagner.
 
 Contato: cecd.proplad@ufpr.br
