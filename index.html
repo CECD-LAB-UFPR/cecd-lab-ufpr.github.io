@@ -113,7 +113,10 @@ a:focus-visible { outline: 2px solid var(--ambar); outline-offset: 3px; }
 /* Janela de prévia dos documentos */
 .previa { width: min(1000px, calc(100vw - 32px)); max-width: none; height: min(90vh, 1100px); max-height: none; padding: 0; color: var(--texto); background: var(--papel); border: 0; border-top: 4px solid var(--ambar); }
 .previa[open] { display: flex; flex-direction: column; }
-.previa::backdrop { background: rgba(19, 33, 74, 0.72); }
+.previa { opacity: 0; transform: translateY(10px) scale(0.96); transition: opacity 0.2s ease, transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.previa::backdrop { background: rgba(19, 33, 74, 0.72); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); opacity: 0; transition: opacity 0.2s ease; }
+.previa.aberta { opacity: 1; transform: none; }
+.previa.aberta::backdrop { opacity: 1; }
 .previa-barra { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 12px 10px 18px; }
 .previa-barra h2 { min-width: 0; margin: 0; overflow: hidden; font-size: 16px; font-weight: 600; line-height: 1.3; text-overflow: ellipsis; white-space: nowrap; color: var(--marinho); }
 .previa-acoes { display: flex; flex-shrink: 0; align-items: center; gap: 2px; }
@@ -124,23 +127,12 @@ a:focus-visible { outline: 2px solid var(--ambar); outline-offset: 3px; }
 .previa-zoom[hidden] { display: none; }
 .previa-zoom output { min-width: 44px; font-family: var(--mono); font-size: 13px; text-align: center; }
 .previa-corpo { position: relative; flex: 1; min-height: 0; overflow: auto; background: #e4e1d8; border-top: 1px solid var(--linha); }
-.previa-corpo iframe { display: block; width: 100%; height: 100%; background: var(--branco); border: 0; }
+.previa-corpo iframe { position: absolute; inset: 0; display: block; width: 100%; height: 100%; background: var(--branco); border: 0; opacity: 0; transition: opacity 0.2s ease; }
+.previa-corpo iframe.pronta { opacity: 1; }
 .previa-corpo .folha { margin: 14px auto; background: var(--branco); box-shadow: 0 1px 8px rgba(19, 33, 74, 0.2); }
 .previa-corpo .folha canvas { display: block; width: 100%; height: 100%; }
 .previa-aviso { padding: 48px 20px; text-align: center; }
 body.com-previa { overflow: hidden; }
-
-/* Projetos: lista agrupada por área. A fonte é a planilha "Grupos CECD - LAB",
-   com vínculo PROJETO ou CE307/PROJETO. Nomes e contatos de estudantes ficam fora da página. */
-.projetos { background: var(--branco); }
-.areas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 44px 56px; margin-top: 36px; }
-.area .rotulo { padding-bottom: 12px; border-bottom: 2px solid var(--marinho); }
-.projeto { padding: 14px 0; border-bottom: 1px solid var(--linha); }
-.projeto-topo { display: flex; align-items: baseline; justify-content: space-between; gap: 4px 16px; }
-.projeto h4 { margin: 0; font-size: 18px; font-weight: 600; line-height: 1.3; color: var(--marinho); }
-.projeto .tipo { flex-shrink: 0; font-family: var(--mono); font-size: 13px; line-height: 1.3; color: var(--azul); }
-.projeto p { margin-top: 4px; font-size: 16px; line-height: 1.45; }
-.projeto p a { font-weight: 600; color: var(--azul); }
 
 /* Parcerias */
 .parcerias { color: var(--branco); background: var(--azul); }
@@ -187,7 +179,7 @@ body.com-previa { overflow: hidden; }
 @media (max-width: 960px) {
   .menu { order: 3; width: 100%; margin-left: 0; }
   .rede { margin-left: auto; }
-  .capa .limite, .duas-colunas, .areas { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+  .capa .limite, .duas-colunas { grid-template-columns: minmax(0, 1fr); gap: 36px; }
   .grade-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .grade-3 { grid-template-columns: minmax(0, 1fr); }
   .regua { grid-template-columns: minmax(0, 1fr); gap: 0; margin-left: 8px; border-top: 0; border-left: 2px solid var(--marinho); }
@@ -221,6 +213,7 @@ body.com-previa { overflow: hidden; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  .previa, .previa::backdrop, .previa-corpo iframe { transition: none; }
 }
 </style>
 </head>
@@ -234,7 +227,6 @@ body.com-previa { overflow: hidden; }
       <a href="#frentes">Frentes</a>
       <a href="#simuladores">Simuladores</a>
       <a href="#trabalhos">Trabalhos</a>
-      <a href="#projetos">Projetos</a>
       <a href="#parcerias">Parcerias</a>
       <a href="#metodo">Como trabalhamos</a>
       <a href="#equipe">Equipe</a>
@@ -381,90 +373,6 @@ body.com-previa { overflow: hidden; }
             <a class="link-trabalho" href="https://github.com/cecdlab-ufpr/analise-exploratoria-concluintes-ufpr" aria-label="Ver o código: Panorama dos concluintes da UFPR"><svg class="ic" aria-hidden="true"><use href="#ic-codigo"/></svg>Código</a>
           </div>
         </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="secao projetos" id="projetos">
-    <div class="limite">
-      <p class="rotulo">Projetos</p>
-      <h2>Projetos em andamento</h2>
-      <p class="abertura">Estudantes orientados pela equipe da CECD trabalham em projetos que vão da chuva no Paraná à permanência na universidade.</p>
-      <div class="areas">
-        <section class="area">
-          <h3 class="rotulo">Clima e desastres</h3>
-          <ul>
-            <li class="projeto">
-              <div class="projeto-topo"><h4>Paraná Chuva: Precipitação</h4><span class="tipo">Dashboard</span></div>
-              <p>Painel interativo com dados de precipitação, climatologia e anomalias de chuva no Paraná.</p>
-            </li>
-            <li class="projeto">
-              <div class="projeto-topo"><h4>Paraná Chuva: Índices Extremos</h4><span class="tipo">Dashboard</span></div>
-              <p>Painel interativo com índices de seca e excesso hídrico, por município e mesorregião.</p>
-              <p><a href="https://cecdlab-ufpr.github.io/parana-chuva-indices-extremos/" aria-label="Abrir o painel Paraná Chuva: Índices Extremos">Abrir o painel</a></p>
-            </li>
-            <li class="projeto">
-              <div class="projeto-topo"><h4>Paraná Chuva: Desastres</h4><span class="tipo">Dashboard</span></div>
-              <p>Painel sobre desastres no Paraná.</p>
-            </li>
-          </ul>
-        </section>
-        <section class="area">
-          <h3 class="rotulo">Educação e permanência</h3>
-          <ul>
-            <li class="projeto">
-              <div class="projeto-topo"><h4>Modelagem preditiva de evasão e retenção estudantil</h4><span class="tipo">Relatório</span></div>
-              <p>Compara modelos em R para entender a evasão na UFPR, com atenção à assistência estudantil e ao rendimento acadêmico.</p>
-            </li>
-            <li class="projeto">
-              <div class="projeto-topo"><h4>Inep: ações afirmativas e origem escolar</h4><span class="tipo">Relatório</span></div>
-              <p>Analisa o impacto da origem escolar e das cotas na trajetória de estudantes da rede pública, no Paraná e na UFPR.</p>
-            </li>
-            <li class="projeto">
-              <div class="projeto-topo"><h4>Evasão no curso de Estatística</h4><span class="tipo">Relatório</span></div>
-              <p>Análise exploratória dos dados de evasão do curso.</p>
-            </li>
-            <li class="projeto">
-              <div class="projeto-topo"><h4>Disciplinas com alta taxa de reprovação</h4><span class="tipo">Relatório</span></div>
-              <p>Estudo das disciplinas com mais reprovações no curso de Estatística.</p>
-            </li>
-          </ul>
-        </section>
-        <section class="area">
-          <h3 class="rotulo">Saúde e desempenho</h3>
-          <ul>
-            <li class="projeto">
-              <div class="projeto-topo"><h4>Notificações SINAN</h4><span class="tipo">Relatório</span></div>
-              <p>Análise de notificações do Sistema de Informação de Agravos de Notificação.</p>
-            </li>
-            <li class="projeto">
-              <div class="projeto-topo"><h4>Lesões no voleibol</h4><span class="tipo">Relatório</span></div>
-              <p>Análise de dados sobre lesões no voleibol.</p>
-            </li>
-            <li class="projeto">
-              <div class="projeto-topo"><h4>PIPE: Plataforma de Indicadores e Performance de Equipe</h4><span class="tipo">Dashboard</span></div>
-              <p>Painel de indicadores para acompanhar o desempenho de equipe.</p>
-            </li>
-          </ul>
-        </section>
-        <section class="area">
-          <h3 class="rotulo">Cidade e comunidade</h3>
-          <ul>
-            <li class="projeto">
-              <div class="projeto-topo"><h4>IPPUC: Curitiba de Volta ao Centro</h4><span class="tipo">Dashboard</span></div>
-              <p>Painel com o Instituto de Pesquisa e Planejamento Urbano de Curitiba: alvarás, obras concluídas e indicadores econômicos da região central, com mapa interativo.</p>
-              <p><a href="https://cecdlab-ufpr.github.io/ippuc/" aria-label="Abrir o painel Curitiba de Volta ao Centro">Abrir o painel</a></p>
-            </li>
-            <li class="projeto">
-              <div class="projeto-topo"><h4>Meninas – CECD-Lab</h4><span class="tipo">Relatório</span></div>
-              <p>Apresenta a estatística a estudantes dos ensinos fundamental e médio.</p>
-            </li>
-            <li class="projeto">
-              <div class="projeto-topo"><h4>Identidade visual do Lab</h4><span class="tipo">Site e marca</span></div>
-              <p>Desenvolvimento de site, logotipo e redes sociais do CECD-Lab.</p>
-            </li>
-          </ul>
-        </section>
       </div>
     </div>
   </section>
@@ -628,7 +536,8 @@ body.com-previa { overflow: hidden; }
   if (!janela || !janela.showModal) return;
   var corpo = janela.querySelector('.previa-corpo');
   var zoomCaixa = janela.querySelector('.previa-zoom'), zoomTexto = janela.querySelector('output');
-  var doc = null, zoom = 1, vez = 0, vigia = null;
+  var doc = null, zoom = 1, vez = 0, vigia = null, fechando = null;
+  var DURACAO = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 220;
 
   function aviso(texto) {
     corpo.innerHTML = '<p class="previa-aviso"></p>';
@@ -696,15 +605,22 @@ body.com-previa { overflow: hidden; }
     janela.querySelector('.previa-baixar').href = url;
     zoomCaixa.hidden = !pdf;
     document.body.classList.add('com-previa');
+    aviso('Carregando…');
     janela.showModal();
     corpo.scrollTop = 0;
+    janela.getBoundingClientRect(); // fixa o estado inicial, para a transição acontecer
+    janela.classList.add('aberta');
     if (!pdf) {
-      corpo.innerHTML = '<iframe></iframe>';
-      corpo.firstChild.title = titulo;
-      corpo.firstChild.src = url;
+      setTimeout(function () { // a página é pesada: espera a animação terminar
+        if (minhaVez !== vez) return;
+        var moldura = document.createElement('iframe');
+        moldura.title = titulo;
+        moldura.onload = function () { moldura.classList.add('pronta'); };
+        moldura.src = url;
+        corpo.appendChild(moldura);
+      }, DURACAO);
       return;
     }
-    aviso('Carregando…');
     carregarPdfJs().then(function (lib) {
       return lib.getDocument({ url: url, isEvalSupported: false }).promise;
     }).then(function (d) {
@@ -715,6 +631,12 @@ body.com-previa { overflow: hidden; }
     });
   }
 
+  function fechar() {
+    if (fechando || !janela.open) return;
+    janela.classList.remove('aberta');
+    fechando = setTimeout(function () { janela.close(); }, DURACAO);
+  }
+
   document.querySelectorAll('[data-previa]').forEach(function (a) {
     a.addEventListener('click', function (ev) {
       if (ev.ctrlKey || ev.metaKey || ev.shiftKey) return;
@@ -722,9 +644,12 @@ body.com-previa { overflow: hidden; }
       abrir(a.getAttribute('href'), a.dataset.previa);
     });
   });
-  janela.querySelector('.previa-fechar').addEventListener('click', function () { janela.close(); });
-  janela.addEventListener('click', function (ev) { if (ev.target === janela) janela.close(); });
+  janela.querySelector('.previa-fechar').addEventListener('click', fechar);
+  janela.addEventListener('click', function (ev) { if (ev.target === janela) fechar(); });
+  janela.addEventListener('cancel', function (ev) { ev.preventDefault(); fechar(); });
   janela.addEventListener('close', function () {
+    clearTimeout(fechando); fechando = null;
+    janela.classList.remove('aberta');
     vez++;
     if (vigia) vigia.disconnect();
     if (doc) doc.destroy();
