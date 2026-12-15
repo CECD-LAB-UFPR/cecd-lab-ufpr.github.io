@@ -1,4 +1,4 @@
-/* Desvio padrão: duas turmas com as notas do Reels, em que cada nota pode ser arrastada. */
+/* Desvio padrão: duas turmas com notas em que cada nota pode ser arrastada. */
 (function () {
   'use strict';
   var E = Estat, L = Lab, C = L.COR;
@@ -161,7 +161,7 @@
   L.achar('sortear').addEventListener('click', sortear);
 
   L.desafios({
-    reels: function () { definir(NOTAS_A, NOTAS_B); },
+    inicio: function () { definir(NOTAS_A, NOTAS_B); },
     zero: function () { definir(NOTAS_A, [7, 7, 7, 7, 7, 7, 7, 7]); },
     zerou: function () { definir([6.5, 7, 7.5, 6.5, 7, 7.5, 7, 0], NOTAS_B); },
     maximo: function () { definir(NOTAS_A, [0, 0, 0, 0, 10, 10, 10, 10]); }

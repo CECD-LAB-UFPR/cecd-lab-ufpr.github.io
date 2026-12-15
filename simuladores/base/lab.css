@@ -141,14 +141,8 @@ tfoot td { font-weight: 500; border-bottom: 0; }
 .barra .verdadeiro { background: var(--ciano); }
 .barra .falso { background: var(--ambar); }
 
-/* Reels e próximo simulador */
-.reels { margin-top: 48px; color: #fff; background: var(--azul); }
-.reels .limite { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 32px; padding-top: 24px; padding-bottom: 24px; }
-.reels strong { display: block; font-size: 20px; font-weight: 700; line-height: 1.25; }
-.reels p { font-size: 16px; }
-.reels a { flex-shrink: 0; padding: 10px 16px; font-weight: 700; color: var(--marinho); text-decoration: none; background: #fff; }
-.reels a:hover { background: var(--papel); }
-.seguir { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; padding-top: 24px; padding-bottom: 32px; }
+/* Próximo simulador */
+.seguir { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 48px; margin-bottom: 32px; }
 .seguir a { display: block; padding: 14px 16px; font-size: 18px; font-weight: 700; line-height: 1.25; color: var(--marinho); text-decoration: none; background: var(--branco); border: 2px solid var(--linha); }
 .seguir a:hover { border-color: var(--azul); }
 .seguir .rotulo { display: block; margin-bottom: 2px; }

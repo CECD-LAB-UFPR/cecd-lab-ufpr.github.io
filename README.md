@@ -8,7 +8,7 @@ O site é HTML, CSS e JavaScript puros, sem etapa de build. Toda alteração env
 
 ## Simuladores
 
-Cada simulador acompanha um conceito da série de Reels "Estatística em 30s" e fica em `simuladores/<nome>/`, com um `index.html` (textos e controles) e um `sim.js` (a simulação). A página geral é `simuladores/index.html`.
+Cada simulador trata de um conceito e fica em `simuladores/<nome>/`, com um `index.html` (textos e controles) e um `sim.js` (a simulação). A página geral é `simuladores/index.html`.
 
 - `simuladores/base/estat.js`: funções estatísticas.
 - `simuladores/base/lab.js`: gráficos em canvas, controles e arraste.
