@@ -22,6 +22,6 @@ A seção Trabalhos do `index.html` tem um cartão por repositório de [cecdlab-
 
 Para incluir um trabalho, copie um cartão do mesmo tipo e troque os textos e os endereços. Os documentos são cópias: se o grupo mudar o original, atualize o arquivo em `trabalhos/`.
 
-Identidade visual: Luana Lagner.
+Identidade visual: Luana Lagner. Site: Vitor Fujimoto.
 
 Contato: cecd.proplad@ufpr.br
